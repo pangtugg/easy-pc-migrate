@@ -19,8 +19,7 @@ _shared/ui/pack-target.json
 _shared/ui/ps77-ready.json
 _shared/ui/打包日志.txt
 
-# 真实清单里有本机绝对路径，公开库只放 example
-_shared/sources.json
+# 清单模板随包提供，按本机路径改这一份
 
 # 运行库整目录，不入库，首次运行下载
 PowerShell7.7/

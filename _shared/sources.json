@@ -1,0 +1,556 @@
+{
+  "schema": 1,
+  "updated": "2026-11-09",
+  "root": "D:\\移机包",
+  "stage": "D:\\中转目录",
+  "tools": "D:\\项目目录",
+  "archive": "D:\\归档目录",
+  "baseline": "D:\\基线说明.md",
+  "snapshotDir": "D:\\快照目录",
+  "uploadDir": "D:\\安装件",
+  "arch": "x64",
+  "guideFile": "启动说明.txt",
+  "agentEntryFile": "读我-新机对齐.md",
+  "notReadyFile": "00-未就绪-勿拷走.txt",
+  "notReadyText": [
+    "本包有缺件，请勿拷到 U 盘。",
+    "",
+    "__MISSING_LIST__",
+    "",
+    "补齐后重跑 pack.ps1 -Apply，本标记会自动消失。"
+  ],
+  "manifestNote": "首发版本，安装件请用离线完整包。",
+  "packPolicy": {
+    "filterOrder": [
+      "分类",
+      "开源闭源",
+      "体积"
+    ],
+    "note": "列表排序按三层筛选：先分类（运行库/软件/别的），再分开源闭源，最后按体积从小到大。体积只做排序与显示，不是门槛，任何项都不会因为大而自动踢掉；用户自己勾了就带。唯一硬拦的是安全类（杀毒/防火墙/管家/全家桶），体积再小也不碰。",
+    "tierRule": {
+      "reco": "运行库依赖 + 开源工具 + 流程必需件 + 配置/备份 + 用户点名要的闭源件（tierHint=reco，如 DeskBox、TrafficMonitor）→ 默认勾上",
+      "opt": "其余闭源件 + 模型数据 + 浏览器整套（程序 + 用户资料 + 登录状态）→ 默认不勾，用户想带可自己勾",
+      "excluded": "安全类 + 游戏类 + 系统自带无需重复 + 源未备齐 → 不可勾"
+    },
+    "neverShip": [
+      "游戏类：模拟器 / 单机 / 网游（如 51Switch 136MB Switch 模拟器）一律不进包，也不列进勾选清单",
+      "安全类：防火墙 / 杀毒 / 管家 / 全家桶，永远不打包（硬黑名单拦截）"
+    ],
+    "browser": {
+      "note": "浏览器单列一档：默认不勾，勾了就连程序、书签、历史、扩展、Cookie 一起复制。",
+      "risk": "登录态可能因设备绑定失效，到新机需重登；体积 1.6~2.7GB。",
+      "keys": [
+        "browser-chrome",
+        "browser-edge"
+      ]
+    }
+  },
+  "installerPolicy": {
+    "offlineOnly": true,
+    "note": "入包安装件一律离线完整包，禁止在线安装器(stub)；A 类新机现下同样只下离线包或走国内镜像。",
+    "stubNames": [
+      "ChromeSetup.exe",
+      "chrome_installer.exe",
+      "MicrosoftEdgeWebview2Setup.exe",
+      "ndp48-web.exe",
+      "*webinstaller*",
+      "*online*setup*",
+      "*stub*"
+    ],
+    "minSizeMB": {
+      "chrome-offline": 90,
+      "webview2": 100,
+      "dotnet48": 50,
+      "vc-redist": 10
+    },
+    "officialOfflineLinks": {
+      "Chrome": "https://dl.google.com/dl/chrome/install/googlechromestandaloneenterprise64.msi",
+      "Chrome-exe": "https://www.google.com/chrome/?standalone=1&platform=win64",
+      "VC++": "https://aka.ms/vs/17/release/vc_redist.x64.exe",
+      "dotnet48": "微软 .NET 4.8 下载页手选 Offline Installer ndp48-x86-x64-allos-enu.exe（勿用 ndp48-web.exe 或短链小包）",
+      "WebView2": "developer.microsoft.com/microsoft-edge/webview2 选 Evergreen Standalone Installer x64（勿用 Bootstrapper）"
+    },
+    "mirrors": {
+      "GitHub": "gh-proxy.com",
+      "HuggingFace": "hf-mirror.com",
+      "Node": "https://mirrors.aliyun.com/nodejs-release/ , https://repo.huaweicloud.com/nodejs/",
+      "Python": "https://repo.huaweicloud.com/python/ , https://mirrors.aliyun.com/python/",
+      "Go": "https://golang.google.cn/dl/ , https://mirrors.aliyun.com/golang/",
+      "JDK": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/ , https://repo.huaweicloud.com/java/jdk/",
+      "Git": "https://mirrors.tuna.tsinghua.edu.cn/github-release/git-for-windows/git/ , gh-proxy.com",
+      "VSCode": "https://update.code.visualstudio.com/latest/win32-x64/stable"
+    }
+  },
+  "bundles": [
+    {
+      "key": "powershell77",
+      "role": "loose",
+      "target": "PowerShell7.7",
+      "enabled": true,
+      "required": true,
+      "source": "本机现成 PowerShell 7.7 整目录（免安装）",
+      "version": "7.7.0",
+      "arch": "x64",
+      "items": [
+        {
+          "src": "C:\\Users\\用户名\\AppData\\Local\\Microsoft\\PowerShell\\7.7",
+          "dst": "",
+          "isDir": true
+        }
+      ],
+      "note": "打包脚本的运行前提：需要 PowerShell 7.7；整目录散放在包根，免安装",
+      "license": "open",
+      "ship": true,
+      "shipNote": "",
+      "builtIn": false,
+      "needsUpdate": true,
+      "installMode": "userdir"
+    },
+    {
+      "key": "flclash",
+      "role": "loose",
+      "target": "",
+      "enabled": true,
+      "required": true,
+      "source": "GitHub release / gh-proxy",
+      "version": "frozen",
+      "arch": "x64",
+      "items": [
+        {
+          "src": "D:\\安装件\\FlClashSetup.exe",
+          "dst": "FlClashSetup.exe"
+        }
+      ],
+      "note": "代理工具，装好后导入订阅再下其余依赖",
+      "license": "open",
+      "ship": true,
+      "shipNote": "",
+      "builtIn": false,
+      "needsUpdate": false,
+      "installMode": "userdir"
+    },
+    {
+      "key": "7z-portable",
+      "role": "loose",
+      "target": "7z-portable",
+      "enabled": true,
+      "required": false,
+      "source": "7-Zip 官网",
+      "version": "frozen",
+      "arch": "x64",
+      "items": [
+        {
+          "src": "D:\\安装件\\7z-portable",
+          "dst": "",
+          "isDir": true
+        }
+      ],
+      "note": "旧系统没有 tar 时用它解包",
+      "license": "open",
+      "ship": true,
+      "shipNote": "",
+      "builtIn": false,
+      "needsUpdate": false,
+      "installMode": "userdir"
+    },
+    {
+      "key": "dontsleep",
+      "role": "app",
+      "target": "apps/DontSleep",
+      "enabled": true,
+      "required": false,
+      "source": "DontSleep 便携版（SoftwareOK 官网）",
+      "version": "frozen",
+      "arch": "x64",
+      "sizeMB": 0.51,
+      "items": [
+        {
+          "src": "D:\\软件目录\\DontSleep_x64.exe",
+          "dst": "DontSleep_x64.exe"
+        }
+      ],
+      "note": "阻止系统休眠的小工具，约 0.5MB",
+      "license": "closed",
+      "ship": true,
+      "shipNote": "",
+      "builtIn": false,
+      "needsUpdate": false,
+      "installMode": "userdir"
+    },
+    {
+      "key": "bleachbit",
+      "role": "app",
+      "target": "apps/BleachBit",
+      "enabled": true,
+      "required": true,
+      "source": "BleachBit 官网便携版 / gh-proxy",
+      "version": "6.0.6",
+      "arch": "x64",
+      "items": [
+        {
+          "src": "D:\\软件目录\\bleachbit\\BleachBit-Portable",
+          "dst": "",
+          "isDir": true
+        }
+      ],
+      "note": "系统清理工具，整目录带走；所在盘永远不勾",
+      "license": "open",
+      "ship": true,
+      "shipNote": "",
+      "builtIn": false,
+      "needsUpdate": false,
+      "installMode": "userdir"
+    },
+    {
+      "key": "deskbox",
+      "role": "app",
+      "target": "apps/DeskBox",
+      "enabled": true,
+      "required": false,
+      "source": "DeskBox 1.5.9（官网）",
+      "version": "1.5.9",
+      "arch": "x64",
+      "sizeMB": 32.15,
+      "items": [
+        {
+          "src": "D:\\安装件\\DeskBox_Setup_1.5.9_x64.exe",
+          "dst": "DeskBox_Setup_1.5.9_x64.exe"
+        }
+      ],
+      "note": "桌面整理小工具，约 32MB，默认勾选，不需要可取消",
+      "license": "closed",
+      "ship": true,
+      "shipNote": "",
+      "builtIn": false,
+      "needsUpdate": false,
+      "installMode": "userdir",
+      "tierHint": "reco"
+    },
+    {
+      "key": "trafficmonitor",
+      "role": "app",
+      "target": "apps/TrafficMonitor",
+      "enabled": true,
+      "required": false,
+      "source": "TrafficMonitor 便携版（GitHub 开源）",
+      "version": "frozen",
+      "arch": "x64",
+      "sizeMB": 3.18,
+      "items": [
+        {
+          "src": "D:\\软件目录\\TrafficMonitor",
+          "dst": "",
+          "isDir": true
+        }
+      ],
+      "note": "开源网速与温度悬浮窗，整目录带走，默认勾选",
+      "license": "open",
+      "ship": true,
+      "shipNote": "",
+      "builtIn": false,
+      "needsUpdate": false,
+      "installMode": "userdir",
+      "tierHint": "reco"
+    },
+    {
+      "key": "wiztree",
+      "role": "app",
+      "target": "apps/WizTree",
+      "enabled": true,
+      "required": false,
+      "source": "WizTree 4.08 便携版（官网）",
+      "version": "4.08",
+      "arch": "x64",
+      "sizeMB": 15.42,
+      "items": [
+        {
+          "src": "D:\\软件目录\\wiztree_4_08_portable",
+          "dst": "",
+          "isDir": true
+        }
+      ],
+      "note": "磁盘空间分析工具，约 15MB，列在可选里",
+      "license": "closed",
+      "ship": true,
+      "shipNote": "",
+      "builtIn": false,
+      "needsUpdate": false,
+      "installMode": "userdir",
+      "tierHint": "opt"
+    },
+    {
+      "key": "windows-manager",
+      "role": "app",
+      "target": "apps/WindowsManager",
+      "enabled": true,
+      "required": false,
+      "source": "Windows 超级管理器 v9.55",
+      "version": "9.55",
+      "arch": "x64",
+      "sizeMB": 4.85,
+      "items": [
+        {
+          "src": "D:\\软件目录\\Windows超级管理器_v9.55.exe",
+          "dst": "Windows超级管理器_v9.55.exe"
+        }
+      ],
+      "note": "系统小工具，约 4.9MB，列在可选里",
+      "license": "closed",
+      "ship": true,
+      "shipNote": "",
+      "builtIn": false,
+      "needsUpdate": false,
+      "installMode": "userdir",
+      "tierHint": "opt"
+    },
+    {
+      "key": "tiez",
+      "role": "app",
+      "target": "apps/TieZ",
+      "enabled": true,
+      "required": true,
+      "source": "jimuzhe/tiez-clipboard",
+      "version": "1.0.0-rc.1",
+      "arch": "x64",
+      "items": [
+        {
+          "src": "D:\\安装件\\TieZ_1.0.0-rc.1_x64-setup.exe",
+          "dst": "TieZ_1.0.0-rc.1_x64-setup.exe"
+        }
+      ],
+      "note": "剪贴板工具（开源），上游可能删库，留档",
+      "license": "open",
+      "ship": true,
+      "shipNote": "",
+      "builtIn": false,
+      "needsUpdate": false,
+      "installMode": "userdir"
+    },
+    {
+      "key": "vc-redist",
+      "role": "runtime",
+      "target": "runtime",
+      "enabled": true,
+      "required": false,
+      "source": "VC++ 2015-2022 运行库（微软官网）",
+      "version": "2005-2022",
+      "arch": "x64+x86",
+      "items": [
+        {
+          "src": "D:\\安装件\\VC_redist.x64.exe",
+          "dst": "VC_redist.x64.exe"
+        }
+      ],
+      "note": "保留最新离线包：老 Win10 自带的是旧版 VC++，新软件常要求 2015-2022 最新版，必须能补装/更新",
+      "license": "closed",
+      "ship": true,
+      "shipNote": "",
+      "builtIn": true,
+      "needsUpdate": true,
+      "installMode": "system"
+    },
+    {
+      "key": "dotnet48",
+      "role": "runtime",
+      "target": "runtime",
+      "enabled": true,
+      "required": false,
+      "source": ".NET Framework 4.8 离线包（微软官网）",
+      "version": "4.8",
+      "arch": "any",
+      "items": [
+        {
+          "src": "D:\\安装件\\ndp48-x86-x64-allos-enu.exe",
+          "dst": "ndp48-x86-x64-allos-enu.exe"
+        }
+      ],
+      "note": "保留最新离线包：旧版 Win10(1809 及以前) 只自带 4.7.x，要 4.8 的软件需要补上",
+      "license": "closed",
+      "ship": true,
+      "shipNote": "",
+      "builtIn": true,
+      "needsUpdate": true,
+      "installMode": "system"
+    },
+    {
+      "key": "webview2",
+      "role": "runtime",
+      "target": "runtime",
+      "enabled": true,
+      "required": false,
+      "source": "WebView2 运行时 Evergreen（微软官网）",
+      "version": "Evergreen Standalone",
+      "arch": "x64",
+      "items": [
+        {
+          "src": "D:\\安装件\\MicrosoftEdgeWebView2RuntimeInstallerX64.exe",
+          "dst": "MicrosoftEdgeWebView2RuntimeInstallerX64.exe"
+        }
+      ],
+      "note": "保留最新离线包：老 Win10 可能没有、Win11 自带版本也可能落后，用最新 Evergreen 离线包更新",
+      "license": "closed",
+      "ship": true,
+      "shipNote": "",
+      "builtIn": true,
+      "needsUpdate": true,
+      "installMode": "system"
+    },
+    {
+      "key": "browser-chrome",
+      "role": "loose",
+      "target": "browser/Chrome",
+      "enabled": true,
+      "required": false,
+      "source": "Chrome（程序 + 用户资料）",
+      "version": "frozen",
+      "arch": "x64",
+      "sizeMB": 2746,
+      "items": [
+        {
+          "src": "C:\\Program Files\\Google\\Chrome\\Application",
+          "dst": "Chrome-App",
+          "isDir": true
+        },
+        {
+          "src": "C:\\Users\\用户名\\AppData\\Local\\Google\\Chrome\\User Data",
+          "dst": "Chrome-UserData",
+          "isDir": true
+        }
+      ],
+      "note": "可选：整只浏览器连登录状态一起带走，约 2.7GB；登录态可能失效，过去需重登",
+      "license": "closed",
+      "ship": true,
+      "shipNote": "",
+      "builtIn": false,
+      "needsUpdate": false,
+      "installMode": "config",
+      "tierHint": "opt"
+    },
+    {
+      "key": "browser-edge",
+      "role": "loose",
+      "target": "browser/Edge",
+      "enabled": true,
+      "required": false,
+      "source": "Edge（程序 + 用户资料）",
+      "version": "frozen",
+      "arch": "x64",
+      "sizeMB": 1607,
+      "items": [
+        {
+          "src": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application",
+          "dst": "Edge-App",
+          "isDir": true
+        },
+        {
+          "src": "C:\\Users\\用户名\\AppData\\Local\\Microsoft\\Edge\\User Data",
+          "dst": "Edge-UserData",
+          "isDir": true
+        }
+      ],
+      "note": "可选：整只浏览器连登录状态一起带走，约 1.6GB；登录态可能失效，过去需重登",
+      "license": "closed",
+      "ship": true,
+      "shipNote": "",
+      "builtIn": false,
+      "needsUpdate": false,
+      "installMode": "config",
+      "tierHint": "opt"
+    }
+  ],
+  "pending": [
+    "安装件一律用离线完整包：Chrome 用 Enterprise MSI、WebView2 用 Standalone、.NET 4.8 用 Offline，逐个核对体积与数字签名",
+    "按本机实际情况补全 bundles 里的 src 路径，没备齐的项先 enabled=false"
+  ],
+  "sensitive": [
+    "C:\\\\Users",
+    "订阅",
+    "vmess://",
+    "ss://",
+    "trojan://",
+    "password",
+    "token"
+  ],
+  "hints": [
+    "配置里的 ini 可能写死旧机盘符与用户名，还原前按新机情况改。",
+    "程序目录里的配置与 AppData 下的配置都要还原，别只带一份。",
+    "PATH、开机自启、托盘图标由使用者自己确认后重建，脚本不写注册表。",
+    "订阅、账号、激活信息不进包，单独带、单独导入。",
+    "安装件只看离线完整包：*Setup.exe、*web.exe、*stub* 这类在线安装器一律不要。"
+  ],
+  "deployOrder": [
+    "[ ] 0  最前置：跑 bootstrap-ps77.ps1 -Setup，把 PowerShell 升到 7.7（含右键两项）",
+    "[ ] 1  验整包 SHA-256，与 .sha256 文件比对",
+    "[ ] 2  把包复制到新机任意盘，双击 易用打包移机助手.exe 选「目的电脑安装」",
+    "[ ] 3  确认落盘位置，先装运行库（VC++ / .NET 4.8 / WebView2）",
+    "[ ] 4  装常用小件，配置只补缺、不覆盖",
+    "[ ] 5  最后跑一次环境变量还原，重启后复查",
+    "[ ] 6  体积大的软件（IDE、模型、游戏）不进包，自己官网装，可并行"
+  ],
+  "agentEntry": [
+    "# 新电脑对齐说明",
+    "（本文件随包生成，纯文本，不需要账号与网络）",
+    "",
+    "## 包里有什么",
+    "运行库与依赖、常用小件、必要的配置与环境变量快照；大件与游戏不在包里。",
+    "",
+    "## 怎么用",
+    "1. 先升级 PowerShell 7.7（包根 bootstrap-ps77.ps1 -Setup）。",
+    "2. 双击 易用打包移机助手.exe，选「目的电脑安装」，确认位置后等它装完。",
+    "3. 装完按提示还原环境变量，重启后逐个打开常用软件确认能用。",
+    "",
+    "## 规矩",
+    "- 只补缺，不覆盖已装好的程序；不降级、不改系统设置。",
+    "- 聊天记录、账号数据、订阅与激活信息不在包里，也不建议硬搬。",
+    "- 拿不准的项先跳过，别硬装。"
+  ],
+  "guide": [
+    "打包移机 · 启动说明",
+    "====================",
+    "本文件夹就是完整带走包，拷 U 盘时整夹拷贝，不要只拷一部分。",
+    "",
+    "【当前电脑】",
+    "[ ] 1  双击 易用打包移机助手.exe → 当前电脑打包",
+    "[ ] 2  看清单，勾选要带的项，选好落盘位置",
+    "[ ] 3  开始打包，等进度走完，核对包内清单",
+    "",
+    "【目的电脑】",
+    "[ ] 0  最前置：先跑 bootstrap-ps77.ps1 -Setup 升级 PowerShell",
+    "[ ] 1  整夹复制到任意盘，双击 易用打包移机助手.exe → 目的电脑安装",
+    "[ ] 2  确认落盘位置，等装完，按提示还原环境变量",
+    "",
+    "新机部署顺序：",
+    "__DEPLOY_ORDER__",
+    "",
+    "大件（IDE、模型、游戏）不在包里，自己官网装，两边可以同时进行。",
+    "订阅、账号、激活信息不在包里，需自己单独带。"
+  ],
+  "envCapture": {
+    "enabled": true,
+    "note": "打包时把用户/系统环境变量快照下来（PATH 为主，外加常见开发变量），到目的电脑确认后再合并导入；只增不覆盖，先备份原值。",
+    "vars": [
+      "Path",
+      "JAVA_HOME",
+      "PYTHONPATH",
+      "GOPATH",
+      "GOROOT",
+      "CARGO_HOME",
+      "RUSTUP_HOME",
+      "NODE_PATH",
+      "M2_HOME",
+      "GRADLE_HOME",
+      "ANDROID_HOME",
+      "FFMPEG_HOME",
+      "WORKBUDDY_HOME"
+    ],
+    "scope": [
+      "User",
+      "Machine"
+    ],
+    "snapshotFile": "env\\env-snapshot.json",
+    "restoreScript": "env\\还原环境变量.ps1"
+  },
+  "appVersion": "1.0",
+  "appName": "易用打包移机助手",
+  "appNameEn": "easy-pc-migrate"
+}
