@@ -1,0 +1,31 @@
+# 用户数据与产物
+_archive/
+*.tar
+*.tar.gz
+*.zip
+02-输出包/
+03-中转/
+04-日志/
+workspace.json
+*.local.json
+
+# 跑起来才生成的（可重建）
+_shared/ui/panel-state.json
+_shared/ui/panel.html
+_shared/ui/panel.lnk
+_shared/ui/bundles-list.json
+_shared/ui/pack-selection.json
+_shared/ui/pack-target.json
+_shared/ui/ps77-ready.json
+_shared/ui/打包日志.txt
+
+# 真实清单里有本机绝对路径，公开库只放 example
+_shared/sources.json
+
+# 运行库整目录，不入库，首次运行下载
+PowerShell7.7/
+
+# 构建中间件
+build/
+__pycache__/
+*.pyc

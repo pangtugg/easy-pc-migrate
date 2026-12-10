@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="refresh" content="__REFRESH__">
+<link rel="icon" type="image/x-icon" href="app-icon.ico">
+<title>__TITLE__</title>
+<style>
+  :root{--bg:#f2f2f7;--card:#ffffff;--ink:#1d1d1f;--sub:#86868b;--accent:#0071e3;--ok:#34c759;--warn:#ff9f0a;--bad:#ff453a;--line:#e8e8ed}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);display:flex;align-items:center;justify-content:center;min-height:100vh;padding:28px}
+  .card{width:min(820px,100%);background:var(--card);border-radius:28px;box-shadow:0 20px 60px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.04);overflow:hidden;border:1px solid rgba(255,255,255,.7)}
+  .top{padding:28px 36px 20px;background:linear-gradient(160deg,#fafafa 0%,#f2f2f7 100%);border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:13px;letter-spacing:.06em;color:var(--sub);font-weight:600}
+  h1{font-size:29px;font-weight:650;letter-spacing:-.02em;margin-top:6px}
+  .sub{font-size:15px;color:var(--sub);margin-top:7px;line-height:1.5}
+  .pcs{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px;margin-top:16px}
+  .pc{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .pc-label{font-size:11px;color:var(--sub);letter-spacing:.04em}
+  .pc b{font-size:15px;color:var(--ink);word-break:break-all}
+  .pc-arrow{color:var(--accent);font-size:18px;margin:0 auto}
+  .origin{margin-top:14px;background:#f5f8ff;border:1px solid #e3edff;border-radius:14px;padding:11px 16px}
+  .origin.match{background:#f0faf2;border-color:#cdeed4}
+  .origin.warn{background:#fff8e8;border-color:#ffe0a3}
+  .origin-t{font-size:11px;color:var(--accent);font-weight:700;letter-spacing:.04em}
+  .origin.match .origin-t{color:#248a3d}
+  .origin.warn .origin-t{color:#a05a00}
+  .origin-c{font-size:13.5px;line-height:1.55;margin-top:5px;color:var(--ink);white-space:pre-line}
+  .body{padding:24px 36px 30px}
+  .block{margin-bottom:18px}
+  .cap{font-size:12px;color:var(--sub);font-weight:600;letter-spacing:.04em;margin-bottom:9px}
+  .status{display:flex;align-items:center;gap:10px}
+  .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(0,113,227,.12);animation:pulse 1.8s infinite;flex:none}
+  .dot.done{background:var(--ok);box-shadow:0 0 0 5px rgba(52,199,89,.14);animation:none}
+  .dot.err{background:var(--bad);box-shadow:0 0 0 5px rgba(255,69,58,.14);animation:none}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+  .status-text{font-size:16px;font-weight:600}
+  .hb{margin-left:auto;font-size:13px;font-variant-numeric:tabular-nums;padding:4px 10px;border-radius:99px}
+  .hb-ok{background:rgba(52,199,89,.12);color:#248a3d}
+  .hb-warn{background:rgba(255,159,10,.15);color:#a05a00}
+  .hb-bad{background:rgba(255,69,58,.14);color:#c70000;font-weight:700}
+  .hb-final{background:#f0f0f5;color:var(--sub)}
+  .bar-wrap{height:10px;background:#ededf2;border-radius:99px;overflow:hidden;margin-bottom:9px}
+  .bar{height:100%;width:__PCT__%;border-radius:99px;background:linear-gradient(90deg,#0071e3,#42a5ff);transition:width .5s cubic-bezier(.4,0,.2,1)}
+  .bar.done{background:linear-gradient(90deg,#34c759,#7be08f)}
+  .meta{display:flex;justify-content:space-between;font-size:14px;color:var(--sub)}
+  .meta b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .current{background:#f5f8ff;border:1px solid #e3edff;border-radius:18px;padding:16px 20px}
+  .current .name{font-size:20px;font-weight:600;line-height:1.4;word-break:break-all}
+  .current .detail{font-size:14px;color:var(--sub);margin-top:6px;font-variant-numeric:tabular-nums}
+  .attn{border-radius:16px;padding:14px 18px;border:1px solid var(--line);background:#f7f7fa}
+  .attn-t{font-size:13px;font-weight:700;color:var(--sub);margin-bottom:4px}
+  .attn-c{font-size:15px;line-height:1.45}
+  .attn-warn{background:#fff8e8;border-color:#ffe0a3}
+  .attn-warn .attn-t{color:#a05a00}
+  .attn-bad{background:#fff0ef;border-color:#ffd0cc}
+  .attn-bad .attn-t{color:#c70000}
+  .attn-ok{background:#f0faf2;border-color:#cdeed4}
+  .attn-ok .attn-t{color:#248a3d}
+  .alertbox{background:#fff0ef;border:1px solid #ffd0cc;border-left:4px solid #ff453a;border-radius:14px;padding:13px 16px;font:13px/1.6 "SF Mono",Consolas,"Microsoft YaHei",monospace;color:#c70000;word-break:break-all;white-space:pre-wrap}
+  .alertbox .badline{display:block;padding:3px 0}
+  .hidden{display:none}
+  .to-latest{float:right;font-size:11px;font-weight:600;color:var(--accent);background:#f5f8ff;border:1px solid #e3edff;border-radius:99px;padding:2px 10px;cursor:pointer}
+  .items{background:#fafafc;border:1px solid var(--line);border-radius:16px;padding:10px 16px;max-height:230px;overflow:auto}
+  .iline{font-size:14px;line-height:1.5;padding:6px 0;border-bottom:1px solid #f0f0f4;color:var(--ink)}
+  .iline:last-child{border-bottom:none}
+  .iline.ok{color:#248a3d}.iline.bad{color:#c70000;font-weight:600}.iline.run{color:#0066cc;font-weight:600}
+  .item-extra{font-size:11px;color:var(--sub);margin-top:6px}
+  .detail-wrap{margin-top:4px}
+  .detail-wrap summary{cursor:pointer;font-size:12px;color:var(--sub);font-weight:600;letter-spacing:.04em;padding:6px 0;list-style:none}
+  .detail-wrap summary::-webkit-details-marker{display:none}
+  .detail-wrap summary:before{content:'▸ ';color:var(--accent)}
+  .detail-wrap[open] summary:before{content:'▾ '}
+  .log{background:#1d1d1f;color:#d6d6db;border-radius:16px;padding:16px 18px;font:12.5px/1.65 "SF Mono",Consolas,Monaco,"Microsoft YaHei",monospace;max-height:200px;overflow:auto;white-space:pre-wrap;scroll-behavior:auto;margin-top:6px}
+  .log .ok{color:#7be08f}.log .miss{color:#ffd60a}.log .bad{color:#ff6b6b}.log .ph{color:#7ec7ff;font-weight:700}
+  .foot{margin-top:16px;font-size:12px;color:var(--sub);text-align:center}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top">
+    <div class="eyebrow">__EYEBROW__</div>
+    <h1>__TITLE_H1__</h1>
+    <div class="sub">__SUBTITLE__</div>
+    <div class="pcs">
+      <div class="pc"><span class="pc-label">当前电脑</span><b>__LOCALPC__</b></div>
+      <span class="pc-arrow">→</span>
+      <div class="pc"><span class="pc-label">目的电脑</span><b>__REMOTEPC__</b></div>
+    </div>
+    <div class="origin __ORIGINCLS__">
+      <div class="origin-t">包的来源 · 移机前请核对</div>
+      <div class="origin-c">__ORIGIN__</div>
+    </div>
+  </div>
+  <div class="body">
+    <div class="block">
+      <div class="cap">运行状态</div>
+      <div class="status"><span class="dot __DOTCLS__"></span><span class="status-text">__STATUS__</span><span class="hb" id="hb" data-ts="__TS__" data-final="__HBFINAL__">刚刚更新</span></div>
+    </div>
+    <div class="block">
+      <div class="cap">总进度</div>
+      <div class="bar-wrap"><div class="bar __BARCLS__"></div></div>
+      <div class="meta"><span>完成 <b>__PCT__%</b></span><span>第 <b>__STEP__</b> / __TOTAL__ 步</span><span>已运行 <b>__ELAPSED__</b></span></div>
+    </div>
+    <div class="block">
+      <div class="cap">现在正在做</div>
+      <div class="current"><div class="name">__CURRENT__</div><div class="detail">__DETAIL__</div></div>
+    </div>
+    <div class="block">
+      <div class="cap">需要你做什么</div>
+      <div class="attn __ATTNCLS__"><div class="attn-t">__ATTNTITLE__</div><div class="attn-c">__ATTN__</div></div>
+    </div>
+    <div class="block __ALERTBLOCK__">
+      <div class="cap">卡住或出错的地方</div>
+      <div class="alertbox">__ALERT__</div>
+    </div>
+    <div class="block">
+      <div class="cap">处理进度（每个软件一行，不列内部细节）</div>
+      <div class="items" id="itemsBox">__ITEMLINES__</div>
+      <div class="item-extra">__ITEMEXTRA__</div>
+    </div>
+    <details class="detail-wrap">
+      <summary>完整记录（排查用，点开看；平时不用管）</summary>
+      <div class="log" id="logBox">__LOG__</div>
+    </details>
+    <div class="foot">画面每 2 秒自动检查 · __FOOT__</div>
+  </div>
+</div>
+<script>
+(function(){
+  // heartbeat
+  var el=document.getElementById('hb');
+  if(el){
+    var ts=parseInt(el.getAttribute('data-ts'),10)||Date.now();
+    var finalState = el.getAttribute('data-final')==='1';
+    function tick(){
+      var t,c;
+      if(finalState){ t='已结束 · 不再更新'; c='hb-final'; }
+      else {
+        var d=Math.max(0,Math.floor((Date.now()-ts)/1000));
+        if(d<8){t='刚刚更新 · 一切正常';c='hb-ok'}
+        else if(d<20){t=d+' 秒没更新';c='hb-warn'}
+        else{t=d+' 秒没动静，可能卡住了';c='hb-bad'}
+      }
+      if(el.textContent!==t){el.textContent=t;el.className='hb '+c}
+    }
+    tick(); if(!finalState) setInterval(tick,1000);
+  }
+  // log scroll: follow newest by default; once user scrolls up, keep their position.
+  var box=document.getElementById('logBox');
+  var btn=document.getElementById('toLatest');
+  if(!box)return;
+  var LOCK='packlog_lock', POS='packlog_pos';
+  var locked=false;
+  try{ locked = sessionStorage.getItem(LOCK)==='1'; }catch(e){}
+  function markLocked(){ locked=true; try{sessionStorage.setItem(LOCK,'1');}catch(e){} }
+  function savePos(){ try{ sessionStorage.setItem(POS, String(box.scrollTop)); }catch(e){} }
+  box.addEventListener('wheel', markLocked, {passive:true});
+  box.addEventListener('touchstart', markLocked, {passive:true});
+  box.addEventListener('scroll', savePos);
+  if(locked){
+    try{ box.scrollTop = parseInt(sessionStorage.getItem(POS)||'0',10); }catch(e){}
+  } else {
+    box.scrollTop = box.scrollHeight;
+    setTimeout(function(){ box.scrollTop = box.scrollHeight; }, 60);
+  }
+  if(btn){ btn.addEventListener('click', function(){
+    locked=false;
+    try{ sessionStorage.removeItem(LOCK); sessionStorage.removeItem(POS); }catch(e){}
+    box.scrollTop=box.scrollHeight;
+  }); }
+})();
+</script>
+</body>
+</html>

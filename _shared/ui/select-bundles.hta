@@ -1,0 +1,332 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>选择打包内容</title>
+<hta:application id="app" applicationname="打包内容选择" border="thin" borderstyle="normal" caption="yes" maximizebutton="no" minimizebutton="no" scalable="yes" singleinstance="yes" windowstate="normal" innerborder="no">
+<style>
+  *{box-sizing:border-box}
+  body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#f2f2f7;color:#1d1d1f;margin:0;padding:22px}
+  .card{background:#fff;border-radius:20px;padding:22px 26px;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+  h1{font-size:22px;font-weight:650;margin:0 0 4px}
+  .sub{font-size:13px;color:#86868b;margin-bottom:18px;line-height:1.5}
+  .grp{margin:16px 0 0;padding:14px 18px;background:#fafafc;border:1px solid #ececf1;border-radius:14px}
+  .grp h2{font-size:15px;margin:0 0 6px;font-weight:650}
+  .grp .desc{font-size:12px;color:#86868b;margin:-2px 0 8px}
+  .item{display:flex;align-items:flex-start;gap:9px;padding:6px 2px;font-size:13.5px;line-height:1.4}
+  .item input{margin-top:3px;width:16px;height:16px;flex:none}
+  .item .nm{font-weight:600}
+  .item .nt{color:#86868b;font-size:12px}
+  .req{color:#c70000;font-size:11px;font-weight:700;margin-left:6px}
+  .lic-open{color:#248a3d;font-size:11px;font-weight:600;margin-left:6px}
+  .lic-closed{color:#8a5a00;font-size:11px;font-weight:600;margin-left:6px}
+  .hide{display:none}
+  .bar.hide{display:none !important}
+  .target{margin-top:20px;padding:16px 18px;background:#f5f8ff;border:1px solid #e3edff;border-radius:14px}
+  .target h2{font-size:15px;margin:0 0 6px;font-weight:650}
+  .target .desc{font-size:12px;color:#86868b;margin-bottom:10px}
+  .pickbtn{background:#0071e3;color:#fff;border:0;border-radius:99px;padding:9px 20px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit}
+  .pathbox{margin-top:10px;font-size:13px;color:#0066cc;font-weight:600}
+  .bar{margin-top:22px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .big{font-family:inherit;font-size:15px;font-weight:600;border:0;border-radius:99px;padding:12px 26px;cursor:pointer}
+  .primary{background:#0071e3;color:#fff}
+  .second{background:#efeff4;color:#1d1d1f}
+  .hint{font-size:12px;color:#86868b;margin-left:auto}
+  .warn{background:#fff8e8;border:1px solid #ffe0a3;border-radius:12px;padding:10px 14px;font-size:12.5px;color:#a05a00;margin-top:14px}
+  .excl{margin-top:26px;background:#f7f7fa;border:1px solid #e8e8ee;border-radius:14px;padding:14px 16px}
+  .excl h2{font-size:14px;margin:0 0 6px;font-weight:650;color:#1d1d1f}
+  .excl .scope{font-size:12px;color:#86868b;margin-bottom:10px;line-height:1.6}
+  .excl .row{font-size:12.5px;color:#6e6e73;padding:5px 0;border-top:1px solid #ededf2}
+  .excl .row:first-of-type{border-top:0}
+  .excl .row b{color:#1d1d1f;font-weight:600}
+  .excl .row span{color:#86868b}
+  .tag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:99px;margin-left:6px;vertical-align:middle}
+  .tag-reco{background:#e6f5ea;color:#1a7f37}
+  .tag-opt{background:#eef0f4;color:#6e6e73}
+  .tag-sec{background:#ffe8e8;color:#c70000}
+  .tag-size{background:#fff4e0;color:#a05a00}
+  .subgrp{font-size:12px;font-weight:700;color:#86868b;margin:10px 0 2px;letter-spacing:.02em}
+  .sz{color:#86868b;font-size:11.5px;margin-left:6px}
+  .dest{color:#3a6ea5;font-size:11.5px;margin-top:1px}
+  .chips{margin:14px 0 4px;padding:12px 14px;background:#f7f7fa;border:1px solid #ececf1;border-radius:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .chips .clab{font-size:11.5px;color:#86868b;font-weight:700;margin-right:2px}
+  .chip{font-family:inherit;font-size:12.5px;border:1px solid #dcdce2;background:#fff;color:#1d1d1f;border-radius:99px;padding:5px 12px;cursor:pointer}
+  .chip:hover{border-color:#0071e3;color:#0071e3}
+  .chip.on{background:#0071e3;border-color:#0071e3;color:#fff;font-weight:600}
+  .filtered{display:none}
+  .tabs{display:flex;gap:10px;margin:16px 0 0;flex-wrap:wrap}
+  .tab{font-family:inherit;font-size:14px;font-weight:600;border:1px solid #dcdce2;background:#fff;color:#1d1d1f;border-radius:14px;padding:11px 18px;cursor:pointer;text-align:left;line-height:1.35}
+  .tab small{display:block;font-size:11.5px;font-weight:400;color:#86868b;margin-top:2px}
+  .tab.on{background:#0071e3;border-color:#0071e3;color:#fff}
+  .tab.on small{color:#dce9ff}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>选择要打包的内容</h1>
+  <div class="sub">分三块，各装各的文件夹：<b>运行库和用户软件从根上就是分开的</b>。每块里推荐带的默认勾好，可选默认不勾（想带自己勾），最底下一律不带。</div>
+  <div class="tabs" id="tabs"></div>
+  <div class="chips" id="chips">
+    <span class="clab">筛选</span>
+    <button type="button" class="chip on" data-f="all">全部</button>
+    <button type="button" class="chip" data-f="open">开源</button>
+    <button type="button" class="chip" data-f="closed">闭源</button>
+    <button type="button" class="chip" data-f="reco">默认勾上的</button>
+    <button type="button" class="chip" data-f="opt">默认不勾的</button>
+    <span class="clab" style="margin-left:8px">排序</span>
+    <button type="button" class="chip on" data-s="asc">体积小 → 大</button>
+    <button type="button" class="chip" data-s="desc">体积大 → 小</button>
+  </div>
+  <div id="groups"></div>
+
+  <div class="target">
+    <h2>装到目的电脑的哪个文件夹</h2>
+    <div class="desc">先点按钮选一个位置（比如 D:\Apps）。能换位置的都装到这里，下面自动分 <b>运行库 / 软件 / 配置 / 其他</b> 四个子文件夹，各归各的。只有系统级组件（VC++、.NET、WebView2 这类）没法换位置，照旧装 C 盘。落盘后还会导出环境变量，目的机确认后一并还原。</div>
+    <button class="pickbtn" id="pickFolder">选择文件夹…</button>
+    <div class="pathbox" id="pathBox">还没选 · 点上面按钮选择</div>
+  </div>
+
+  <div class="warn">本地移机走 U 盘或移动硬盘，不用操心空间和网速；打包不压缩，速度快、拷过去直接用。</div>
+
+  <div class="bar" id="barMode">
+    <button class="big primary" id="allBtn">就按默认来（推荐勾上 · 可选不勾）</button>
+    <button class="big second" id="customBtn">我要自己挑</button>
+    <span class="hint" id="cnt"></span>
+  </div>
+  <div class="bar hide" id="barCustom">
+    <button class="big primary" id="confirmBtn">确认我的挑选</button>
+    <button class="big second" id="backBtn">返回</button>
+    <span class="hint" id="cnt2"></span>
+  </div>
+  <div id="excludedBox"></div>
+</div>
+<script type="text/javascript">
+function readUTF8(p){
+  var s=new ActiveXObject("ADODB.Stream");
+  s.Type=2;s.Charset="utf-8";s.Open();s.LoadFromFile(p);var t=s.ReadText();s.Close();return t;
+}
+function writeUTF8(p,t){
+  var s=new ActiveXObject("ADODB.Stream");
+  s.Type=2;s.Charset="utf-8";s.Open();s.WriteText(t);s.SaveToFile(p,2);s.Close();
+}
+var url=String(document.location.href);
+var uiDir=decodeURIComponent(url.replace(/^file:\/\/\//,"").replace(/\/select-bundles\.hta.*$/,"")).replace(/\//g,"\\");
+var listPath=uiDir+"\\bundles-list.json";
+var outPath=uiDir+"\\pack-selection.json";
+var data;
+try{ data=JSON.parse(readUTF8(listPath)); }
+catch(e){ document.getElementById("groups").innerHTML="<div class='warn'>读取清单失败："+e.message+"</div>"; data={groups:[]}; }
+
+var groupsEl=document.getElementById("groups");
+var boxes=[];
+var checkedState={};
+var curPage=0, curFilter="all", curSort="asc";
+function licOf(it){
+  if(it.license==="开源") return "open";
+  if(it.license==="闭源") return "closed";
+  return "other";
+}
+function renderTabs(){
+  var tabsEl=document.getElementById("tabs");
+  tabsEl.innerHTML="";
+  for(var p=0;p<data.pages.length;p++){
+    var pg=data.pages[p];
+    var b=document.createElement("button"); b.type="button";
+    b.className="tab"+(p===curPage?" on":""); b.setAttribute("data-p",String(p));
+    b.appendChild(document.createTextNode(pg.title));
+    var sm=document.createElement("small"); sm.textContent=pg.badge||""; b.appendChild(sm);
+    b.onclick=function(){ curPage=parseInt(this.getAttribute("data-p"),10); renderTabs(); renderPage(); };
+    tabsEl.appendChild(b);
+  }
+}
+function renderPage(){
+  // keep ticks across page switches and re-sorts
+  for(var i=0;i<boxes.length;i++){ checkedState[boxes[i].item.key]=boxes[i].cb.checked; }
+  groupsEl.innerHTML=""; boxes=[];
+  var pg=data.pages[curPage];
+  if(!pg){ return; }
+  var intro=document.createElement("div"); intro.className="grp";
+  var ih=document.createElement("h2"); ih.textContent=pg.title; intro.appendChild(ih);
+  var idsc=document.createElement("div"); idsc.className="desc"; idsc.textContent=pg.desc||""; intro.appendChild(idsc);
+  groupsEl.appendChild(intro);
+
+  for(var s=0;s<pg.sections.length;s++){
+    var sec=pg.sections[s];
+    var isReco=(sec.tier==="reco");
+    var box=document.createElement("div"); box.className="grp";
+    var h=document.createElement("h2");
+    h.appendChild(document.createTextNode(sec.title));
+    var tg=document.createElement("span"); tg.className="tag "+(isReco?"tag-reco":"tag-opt");
+    tg.textContent=isReco?"默认勾上":"默认不勾"; h.appendChild(tg); box.appendChild(h);
+    if(sec.desc){ var d=document.createElement("div"); d.className="desc"; d.textContent=sec.desc; box.appendChild(d); }
+    var items=sec.items.slice(0);
+    items.sort(function(a,b){
+      // required first (real install order), then size (small first, unknown last)
+      if(!!a.required !== !!b.required){ return a.required?-1:1; }
+      var sa=parseFloat(a.sizeMB||"0")||0, sb=parseFloat(b.sizeMB||"0")||0;
+      // unknown size (0) is NOT "smallest" - it always goes last
+      if(sa<=0 && sb<=0){ return 0; }
+      if(sa<=0){ return 1; }
+      if(sb<=0){ return -1; }
+      if(sa!==sb){ return (curSort==="asc")?(sa-sb):(sb-sa); }
+      return 0;
+    });
+    for(var i2=0;i2<items.length;i2++){
+      var it=items[i2];
+      var row=document.createElement("label"); row.className="item";
+      var cb=document.createElement("input"); cb.type="checkbox";
+      var dflt=isReco?true:(it.required?true:false);
+      cb.checked=(checkedState[it.key]===undefined)?dflt:checkedState[it.key];
+      if(it.required){ cb.disabled=true; }
+      cb.className="hide"; cb.value=it.key;
+      var lic=licOf(it), sz=parseFloat(it.sizeMB||"0")||0;
+      row.setAttribute("data-lic",lic);
+      row.setAttribute("data-tier",sec.tier);
+      row.setAttribute("data-cat",pg.tab);
+      row.setAttribute("data-size",String(sz));
+      boxes.push({cb:cb,item:it});
+      var span=document.createElement("span");
+      var nm=document.createElement("span"); nm.className="nm"; nm.textContent=it.name; span.appendChild(nm);
+      if(it.required){ var rq=document.createElement("span"); rq.className="req"; rq.textContent="必选"; span.appendChild(rq); }
+      if(it.license){ var lc=document.createElement("span"); lc.className=(it.license==="开源")?"lic-open":"lic-closed"; lc.textContent=it.license; span.appendChild(lc); }
+      if(it.sizeText){ var szt=document.createElement("span"); szt.className="sz"; szt.textContent="约 "+it.sizeText; span.appendChild(szt); }
+      else { var szu=document.createElement("span"); szu.className="sz"; szu.textContent="体积待测（源文件还没备齐）"; span.appendChild(szu); }
+      var dest=document.createElement("div"); dest.className="dest";
+      if(it.installMode==="system"){ dest.textContent="装在 C 盘（系统组件，换不了位置）"; }
+      else if(it.installMode==="config"){ dest.textContent="放到你选的位置 \\ 配置"; }
+      else if(it.installMode==="other"){ dest.textContent="放到你选的位置 \\ 其他"; }
+      else { dest.textContent=(pg.tab==="runtime")?"放到你选的位置 \\ 运行库":"放到你选的位置 \\ 软件"; }
+      span.appendChild(dest);
+      if(it.note){ var nt=document.createElement("div"); nt.className="nt"; nt.textContent=it.note; span.appendChild(nt); }
+      row.appendChild(cb); row.appendChild(span); box.appendChild(row);
+    }
+    groupsEl.appendChild(box);
+  }
+  applyFilter();
+}
+function applyFilter(){
+  var rows=groupsEl.getElementsByTagName("label");
+  for(var i=0;i<rows.length;i++){
+    var r=rows[i], lic=r.getAttribute("data-lic"), tier=r.getAttribute("data-tier");
+    var show=true;
+    if(curFilter==="open") show=(lic==="open");
+    else if(curFilter==="closed") show=(lic==="closed");
+    else if(curFilter==="reco") show=(tier==="reco");
+    else if(curFilter==="opt") show=(tier==="opt");
+    r.style.display=show?"":"none";
+  }
+  countCustom();
+}
+(function(){
+  var btns=document.getElementById("chips").getElementsByTagName("button");
+  for(var i=0;i<btns.length;i++){
+    btns[i].onclick=function(){
+      var f=this.getAttribute("data-f"), s=this.getAttribute("data-s");
+      var all=document.getElementById("chips").getElementsByTagName("button");
+      if(f){
+        curFilter=f;
+        for(var k=0;k<all.length;k++){ if(all[k].getAttribute("data-f")) all[k].className="chip"; }
+        this.className="chip on"; applyFilter();
+      } else if(s){
+        curSort=s;
+        for(var k2=0;k2<all.length;k2++){ if(all[k2].getAttribute("data-s")) all[k2].className="chip"; }
+        this.className="chip on"; renderPage();
+      }
+    };
+  }
+  renderTabs(); renderPage();
+})();
+
+(function(){
+  var ex=data.excluded||[];
+  var el=document.getElementById("excludedBox");
+  if(!el){ return; }
+  var scope=data.scopeNote||"";
+  if(!ex.length && !scope){ el.style.display="none"; return; }
+  var box=document.createElement("div"); box.className="excl";
+  var h=document.createElement("h2"); h.textContent="强制排除 · 这些不参与勾选"; box.appendChild(h);
+  if(scope){ var s=document.createElement("div"); s.className="scope"; s.textContent=scope; box.appendChild(s); }
+  for(var i=0;i<ex.length;i++){
+    var r=document.createElement("div"); r.className="row";
+    var b=document.createElement("b"); b.textContent="✕ "+(ex[i].name||""); r.appendChild(b);
+    if(ex[i].sizeText){ var z=document.createElement("span"); z.className="sz"; z.textContent=" "+ex[i].sizeText; r.appendChild(z); }
+    if(ex[i].kind==="security"){ var t1=document.createElement("span"); t1.className="tag tag-sec"; t1.textContent="安全类·硬拦"; r.appendChild(t1); }
+    else if(ex[i].kind==="builtin"){ var t2=document.createElement("span"); t2.className="tag tag-opt"; t2.textContent="系统自带"; r.appendChild(t2); }
+    var sp=document.createElement("span"); sp.textContent="　"+(ex[i].why||""); r.appendChild(sp);
+    box.appendChild(r);
+  }
+  el.appendChild(box);
+})();
+
+var targetDrive="", rootFolder="", targetFull="";
+document.getElementById("pickFolder").onclick=function(){
+  try{
+    var sh=new ActiveXObject("Shell.Application");
+    var f=sh.BrowseForFolder(0,"请选择程序要装到的文件夹（比如 D:\\Apps）",0x00000001,0);
+    if(f && f.Self && f.Self.Path){
+      targetFull=f.Self.Path;
+      var m=targetFull.match(/^([A-Za-z]:)\\?(.*)$/);
+      if(m){ targetDrive=m[1].toUpperCase()+":"; rootFolder=m[2].replace(/\\$/,"")||"Apps"; }
+      else { targetDrive=targetFull; rootFolder="Apps"; }
+      document.getElementById("pathBox").textContent="将装到："+targetFull+"\\（下面自动建 运行库 / 软件 / 配置）";
+    }
+  }catch(e){ alert("打开文件夹窗口失败："+e.message); }
+};
+function needFolder(){
+  if(!targetFull){ alert("请先点「选择文件夹」，选一个目的电脑程序要装到的位置。"); return false; }
+  return true;
+}
+function save(picked,skipped){
+  if(!needFolder()) return;
+  var sel={time:new Date().toLocaleString("zh-CN"),picked:picked,skipped:skipped,
+           targetDrive:targetDrive,rootFolder:rootFolder,targetFull:targetFull};
+  try{ writeUTF8(outPath,JSON.stringify(sel)); window.close(); }
+  catch(e){ alert("保存选择失败："+e.message); }
+}
+function collectAll(){
+  // refresh from the visible page first, then walk ALL pages so switching tabs
+  // never loses a tick (the selection is the whole pack, not one tab).
+  for(var i=0;i<boxes.length;i++){ checkedState[boxes[i].item.key]=boxes[i].cb.checked; }
+  var p=[],s=[];
+  for(var q=0;q<data.pages.length;q++){
+    var secs=data.pages[q].sections;
+    for(var w=0;w<secs.length;w++){
+      var isReco=(secs[w].tier==="reco"), its=secs[w].items;
+      for(var e=0;e<its.length;e++){
+        var it=its[e];
+        var dflt=isReco?true:(it.required?true:false);
+        var v=(checkedState[it.key]===undefined)?dflt:checkedState[it.key];
+        if(v){ p.push(it.key); } else { s.push(it.key); }
+      }
+    }
+  }
+  return {picked:p,skipped:s};
+}
+document.getElementById("allBtn").onclick=function(){
+  var r=collectAll();
+  save(r.picked,r.skipped);
+};
+document.getElementById("customBtn").onclick=function(){
+  document.getElementById("barMode").className="bar hide";
+  document.getElementById("barCustom").className="bar";
+  for(var i=0;i<boxes.length;i++){ boxes[i].cb.className=""; }
+  countCustom();
+};
+document.getElementById("backBtn").onclick=function(){
+  document.getElementById("barCustom").className="bar hide";
+  document.getElementById("barMode").className="bar";
+  for(var i=0;i<boxes.length;i++){ boxes[i].cb.className="hide"; }
+  document.getElementById("cnt").textContent="";
+};
+function countCustom(){
+  var r=collectAll();
+  var txt="已选 "+r.picked.length+" 项 / 共 "+(r.picked.length+r.skipped.length)+" 项";
+  document.getElementById("cnt2").textContent=txt;
+}
+document.getElementById("confirmBtn").onclick=function(){
+  var r=collectAll();
+  save(r.picked,r.skipped);
+};
+</script>
+</body>
+</html>
